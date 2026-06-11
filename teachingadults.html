@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Learning Masterclass: From Industry Expert to Educator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for beautiful SVG icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .progress-bar-glow {
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation / Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-lg flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 tracking-tight">Active Learning Masterclass</h1>
+                    <p class="text-xs text-slate-500 font-medium">Faculty Development for Industry Experts</p>
+                </div>
+            </div>
+            <!-- Progress Tracker -->
+            <div class="hidden md:flex items-center space-x-6">
+                <div class="flex flex-col items-end">
+                    <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Overall Progress</span>
+                    <span class="text-sm font-bold text-indigo-600" id="global-progress-percent">0% Completed</span>
+                </div>
+                <div class="w-48 bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200">
+                    <div id="global-progress-bar" class="bg-indigo-600 h-full rounded-full w-0 transition-all duration-500 ease-out progress-bar-glow"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <!-- Introductory Hero Card -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 sm:p-10 text-white mb-8 shadow-xl relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.15),transparent_45%)]"></div>
+            <div class="relative z-10 max-w-3xl">
+                <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold uppercase px-3 py-1 rounded-full">Pedagogy of Teaching Adults</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-4 mb-3 tracking-tight">Bridging the Gap: From Industry Expert to Master Instructor</h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+                    As an industry veteran, you have invaluable hands-on expertise. But teaching adult learners requires a different toolkit. Welcome to your interactive launchpad! Dive into the active learning philosophy, solve real classroom dilemmas, and walk away with an active lesson plan you can use tomorrow.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#module-andragogy" class="bg-indigo-600 hover:bg-indigo-500 transition duration-150 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-lg flex items-center space-x-2">
+                        <span>Get Started</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <button onclick="scrollToSection('module-transformer')" class="bg-white/10 hover:bg-white/15 border border-white/20 transition duration-150 text-white text-sm font-semibold px-5 py-2.5 rounded-lg flex items-center space-x-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-indigo-300"></i>
+                        <span>Skip to Lesson Planner</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layout Grid: Interactive Navigation Sidebar & Main Content Modules -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Sidebar Sticky Navigation -->
+            <div class="lg:col-span-1">
+                <div class="bg-white border border-slate-200 rounded-xl p-4 sticky top-24 shadow-sm space-y-2">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Modules List</p>
+                    <nav class="space-y-1">
+                        <button onclick="scrollToSection('module-andragogy')" id="nav-andragogy" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left text-sm font-semibold text-slate-700 bg-indigo-50 text-indigo-700 border-l-4 border-indigo-600 transition duration-150">
+                            <i class="fa-solid fa-users text-base"></i>
+                            <span class="truncate">1. The Adult Learner</span>
+                        </button>
+                        <button onclick="scrollToSection('module-retention')" id="nav-retention" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-l-4 border-transparent transition duration-150">
+                            <i class="fa-solid fa-chart-line text-base"></i>
+                            <span class="truncate">2. Retention Simulator</span>
+                        </button>
+                        <button onclick="scrollToSection('module-toolbox')" id="nav-toolbox" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-l-4 border-transparent transition duration-150">
+                            <i class="fa-solid fa-cubes text-base"></i>
+                            <span class="truncate">3. Strategy Toolbox</span>
+                        </button>
+                        <button onclick="scrollToSection('module-scenarios')" id="nav-scenarios" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-l-4 border-transparent transition duration-150">
+                            <i class="fa-solid fa-comments-question text-base"></i>
+                            <span class="truncate">4. Classroom Scenarios</span>
+                        </button>
+                        <button onclick="scrollToSection('module-transformer')" id="nav-transformer" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-l-4 border-transparent transition duration-150">
+                            <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+                            <span class="truncate">5. Lesson Planner</span>
+                        </button>
+                    </nav>
+
+                    <div class="pt-4 border-t border-slate-100 mt-4">
+                        <div class="p-3 bg-indigo-50/50 rounded-lg border border-indigo-100 text-center">
+                            <p class="text-xs text-indigo-900 font-bold mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Pro Tip for Faculty:</p>
+                            <p class="text-[11px] text-indigo-700 leading-relaxed">
+                                Adult students learn best when they know *why* they need to know something.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="lg:col-span-3 space-y-10">
+
+                <!-- MODULE 1: The Adult Learner (Andragogy) -->
+                <section id="module-andragogy" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition duration-300 hover:border-slate-300">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-indigo-100 text-indigo-700 w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">1</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Understanding the Adult Learner</h3>
+                                <p class="text-xs text-slate-500">Knowles' Pillars of Andragogy vs. Traditional Pedagogy</p>
+                            </div>
+                        </div>
+                        <span id="badge-andragogy" class="bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Incomplete</span>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Children are often taught using <strong>Pedagogy</strong> (teacher-directed learning). However, adults learn using <strong>Andragogy</strong> (self-directed learning). As an industry expert, your classroom will be full of adults with diverse life experiences.
+                        </p>
+
+                        <!-- Sorting Game Container -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                            <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-2 flex items-center">
+                                <i class="fa-solid fa-gamepad text-indigo-500 mr-2"></i> Interactive Sorting: Adult Need vs. Strategy
+                            </h4>
+                            <p class="text-xs text-slate-500 mb-4">
+                                Match each of Malcolm Knowles' adult learning assumptions with its correct classroom teaching strategy. Click an assumption, then click its matching strategy.
+                            </p>
+
+                            <!-- Match Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Assumptions Column -->
+                                <div class="space-y-2.5">
+                                    <p class="text-xs font-semibold text-slate-400">Adult Learner Needs</p>
+                                    <button onclick="selectAssumption('self-concept')" id="btn-self-concept" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 transition text-sm font-medium text-slate-700 flex justify-between items-center group">
+                                        <span>Need for Self-Direction</span>
+                                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-indigo-500 transition"></i>
+                                    </button>
+                                    <button onclick="selectAssumption('experience')" id="btn-experience" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 transition text-sm font-medium text-slate-700 flex justify-between items-center group">
+                                        <span>Value of Life Experience</span>
+                                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-indigo-500 transition"></i>
+                                    </button>
+                                    <button onclick="selectAssumption('readiness')" id="btn-readiness" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 transition text-sm font-medium text-slate-700 flex justify-between items-center group">
+                                        <span>Readiness to Learn</span>
+                                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-indigo-500 transition"></i>
+                                    </button>
+                                    <button onclick="selectAssumption('orientation')" id="btn-orientation" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 transition text-sm font-medium text-slate-700 flex justify-between items-center group">
+                                        <span>Problem-Centered Focus</span>
+                                        <i class="fa-solid fa-chevron-right text-slate-300 group-hover:text-indigo-500 transition"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Strategies Column -->
+                                <div class="space-y-2.5">
+                                    <p class="text-xs font-semibold text-slate-400">Classroom Strategy Matches</p>
+                                    <button onclick="selectStrategy('problem-solve')" id="btn-problem-solve" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/30 transition text-sm font-medium text-slate-700 flex justify-between items-center group">
+                                        <span>Work on real cases instead of listing facts.</span>
+                                        <i class="fa-solid fa-question text-slate-300 group-hover:text-emerald-500 transition"></i>
+                                    </button>
+                                    <button onclick="selectStrategy('prior-exp')" id="btn-prior-exp" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/30 transition text-sm font-medium text-slate-700 flex justify-between items-center group">
+                                        <span>Use peer teaching and class brainstorms.</span>
+                                        <i class="fa-solid fa-question text-slate-300 group-hover:text-emerald-500 transition"></i>
+                                    </button>
+                                    <button onclick="selectStrategy('choice-control')" id="btn-choice-control" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/30 transition text-sm font-medium text-slate-700 flex justify-between items-center group">
+                                        <span>Give choices in assignment topics.</span>
+                                        <i class="fa-solid fa-question text-slate-300 group-hover:text-emerald-500 transition"></i>
+                                    </button>
+                                    <button onclick="selectStrategy('just-in-time')" id="btn-just-in-time" class="w-full text-left p-3 rounded-lg border border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/30 transition text-sm font-medium text-slate-700 flex justify-between items-center group">
+                                        <span>Introduce skills right before a lab exercise.</span>
+                                        <i class="fa-solid fa-question text-slate-300 group-hover:text-emerald-500 transition"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Success/Instruction Dialog in Game -->
+                            <div id="matching-feedback" class="mt-4 p-3.5 bg-indigo-50 text-indigo-900 border border-indigo-100 rounded-lg text-xs font-semibold hidden flex items-center space-x-2">
+                                <i class="fa-solid fa-circle-info text-indigo-500 text-sm"></i>
+                                <span id="matching-feedback-text">Excellent! You matched a core need. Keep going!</span>
+                            </div>
+                        </div>
+
+                        <!-- Module Action Button -->
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-400 font-medium">* Complete the sorting game to unlock Module 2 *</span>
+                            <button id="btn-complete-mod1" disabled class="bg-slate-200 text-slate-400 font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center space-x-2 cursor-not-allowed transition">
+                                <span>Proceed to Module 2</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- MODULE 2: Passive vs. Active Learning Retention Simulator -->
+                <section id="module-retention" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition duration-300 hover:border-slate-300">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-indigo-100 text-indigo-700 w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">2</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Active vs. Passive Learning</h3>
+                                <p class="text-xs text-slate-500">The Core Philosophy & Learning Retention Simulator</p>
+                            </div>
+                        </div>
+                        <span id="badge-retention" class="bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Incomplete</span>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            When industry experts start teaching, they often default to the "Lecturer" style: speaking continuously for 2.5 hours while displaying massive slide decks. Look at the simulator below to explore how <strong>different teaching delivery types directly alter long-term knowledge retention</strong>.
+                        </p>
+
+                        <!-- Dynamic Simulator Card -->
+                        <div class="bg-slate-900 rounded-2xl p-6 text-white mb-6 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-40 h-40 bg-indigo-500/10 rounded-full blur-2xl"></div>
+                            
+                            <!-- Gauge Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-center">
+                                <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+                                    <p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Teaching Style</p>
+                                    <p id="simulator-style-label" class="text-lg font-extrabold text-indigo-300">Passive Lecture</p>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+                                    <p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Average Retention</p>
+                                    <p id="simulator-retention-label" class="text-4xl font-extrabold text-rose-400">10%</p>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+                                    <p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Student Focus Level</p>
+                                    <p id="simulator-focus-label" class="text-lg font-extrabold text-rose-300">Rapidly Declining</p>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Slider -->
+                            <div class="mb-6">
+                                <label for="retention-slider" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">
+                                    Interactive: Change the Teaching Method
+                                </label>
+                                <input type="range" id="retention-slider" min="1" max="5" value="1" step="1" oninput="updateSimulator(this.value)" class="w-full h-2.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                                <div class="flex justify-between text-[11px] font-bold text-slate-400 mt-2 px-1">
+                                    <span>Lecture</span>
+                                    <span>Reading</span>
+                                    <span>Discussion</span>
+                                    <span>Practice Doing</span>
+                                    <span>Teach Others</span>
+                                </div>
+                            </div>
+
+                            <!-- Pedagogical Takeaway Box inside Simulator -->
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/10 flex items-start space-x-3">
+                                <div class="text-indigo-400 text-lg mt-0.5" id="simulator-icon">
+                                    <i class="fa-solid fa-headset"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-sm font-bold text-white mb-1" id="simulator-title">The "Transmitter" Pitfall</h5>
+                                    <p class="text-xs text-slate-300 leading-relaxed" id="simulator-desc">
+                                        Hearing a lecture delivers knowledge, but adult brains discard raw audio rapidly without application. To boost retention, switch methods!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Slider Checkpoint -->
+                        <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl text-xs text-emerald-800 flex items-start space-x-2 mb-6">
+                            <i class="fa-solid fa-circle-check text-emerald-500 text-sm mt-0.5"></i>
+                            <div>
+                                <span class="font-bold">Pedagogical Shift:</span> Adults store skills in physical, experiential muscle memory. By shifting from lecturing to letting students "do" and "explain", retention jumps up to <span class="font-bold">90%</span>.
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-400 font-medium">Drag the simulator slider to 4 or 5 to unlock Module 3!</span>
+                            <button id="btn-complete-mod2" disabled class="bg-slate-200 text-slate-400 font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center space-x-2 cursor-not-allowed transition">
+                                <span>Proceed to Module 3</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- MODULE 3: The Active Learning Strategy Toolbox -->
+                <section id="module-toolbox" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition duration-300 hover:border-slate-300">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-indigo-100 text-indigo-700 w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">3</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">The Active Learning Toolbox</h3>
+                                <p class="text-xs text-slate-500">Actionable, Quick-To-Deploy Classroom Strategies</p>
+                            </div>
+                        </div>
+                        <span id="badge-toolbox" class="bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Incomplete</span>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            You don't need a degree in education to build an active classroom. Here are four high-impact, easy-to-implement strategies. Click each strategy to inspect its execution blueprint, timing, and an industry example.
+                        </p>
+
+                        <!-- Strategy Interactive Cards Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <!-- Card 1: Think-Pair-Share -->
+                            <div onclick="selectToolboxCard('tps')" id="card-tps" class="cursor-pointer border-2 border-slate-150 rounded-xl p-5 hover:border-indigo-500 hover:bg-indigo-50/10 transition-all duration-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="bg-indigo-50 text-indigo-700 w-9 h-9 rounded-lg flex items-center justify-center">
+                                            <i class="fa-solid fa-comments"></i>
+                                        </div>
+                                        <span class="bg-slate-100 text-slate-600 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">Prep: 2 mins</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-base mb-1">Think-Pair-Share</h4>
+                                    <p class="text-xs text-slate-500 line-clamp-2">Ideal for breaking up a lecture chunk with a quick, safe structured dialogue peer exercise.</p>
+                                </div>
+                                <span class="text-xs text-indigo-600 font-semibold mt-4 flex items-center">
+                                    View blueprint <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>
+                                </span>
+                            </div>
+
+                            <!-- Card 2: Minute Paper -->
+                            <div onclick="selectToolboxCard('min')" id="card-min" class="cursor-pointer border-2 border-slate-150 rounded-xl p-5 hover:border-indigo-500 hover:bg-indigo-50/10 transition-all duration-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="bg-violet-50 text-violet-700 w-9 h-9 rounded-lg flex items-center justify-center">
+                                            <i class="fa-solid fa-stopwatch"></i>
+                                        </div>
+                                        <span class="bg-slate-100 text-slate-600 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">Prep: 1 min</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-base mb-1">The Muddiest Point Paper</h4>
+                                    <p class="text-xs text-slate-500 line-clamp-2">Perfect fast assessment tool at the end of class to instantly reveal what concepts remain unclear.</p>
+                                </div>
+                                <span class="text-xs text-indigo-600 font-semibold mt-4 flex items-center">
+                                    View blueprint <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>
+                                </span>
+                            </div>
+
+                            <!-- Card 3: Guided Jigsaw -->
+                            <div onclick="selectToolboxCard('jig')" id="card-jig" class="cursor-pointer border-2 border-slate-150 rounded-xl p-5 hover:border-indigo-500 hover:bg-indigo-50/10 transition-all duration-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="bg-amber-50 text-amber-700 w-9 h-9 rounded-lg flex items-center justify-center">
+                                            <i class="fa-solid fa-puzzle-piece"></i>
+                                        </div>
+                                        <span class="bg-slate-100 text-slate-600 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">Prep: 15 mins</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-base mb-1">Cooperative Jigsaw</h4>
+                                    <p class="text-xs text-slate-500 line-clamp-2">Excellent for dividing complex troubleshooting or documentation segments into peer-led learning blocks.</p>
+                                </div>
+                                <span class="text-xs text-indigo-600 font-semibold mt-4 flex items-center">
+                                    View blueprint <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>
+                                </span>
+                            </div>
+
+                            <!-- Card 4: Peer Instruction -->
+                            <div onclick="selectToolboxCard('peer')" id="card-peer" class="cursor-pointer border-2 border-slate-150 rounded-xl p-5 hover:border-indigo-500 hover:bg-indigo-50/10 transition-all duration-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="bg-emerald-50 text-emerald-700 w-9 h-9 rounded-lg flex items-center justify-center">
+                                            <i class="fa-solid fa-people-group"></i>
+                                        </div>
+                                        <span class="bg-slate-100 text-slate-600 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">Prep: 5 mins</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-base mb-1">ConcepTest (Peer Poll)</h4>
+                                    <p class="text-xs text-slate-500 line-clamp-2">Quick conceptual multiple choice test paired with neighbor persuasion to address common industry myths.</p>
+                                </div>
+                                <span class="text-xs text-indigo-600 font-semibold mt-4 flex items-center">
+                                    View blueprint <i class="fa-solid fa-arrow-right ml-1.5 text-[10px]"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Blueprint Inspection Area -->
+                        <div id="blueprint-panel" class="bg-slate-50 border border-slate-200 rounded-xl p-6 hidden">
+                            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                                <h5 class="font-extrabold text-slate-800 text-base" id="bp-name">Strategy Name</h5>
+                                <span class="text-xs bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full font-bold" id="bp-duration">Time Required</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="md:col-span-2 space-y-4">
+                                    <div>
+                                        <h6 class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">Step-By-Step Execution</h6>
+                                        <ol class="list-decimal pl-4 text-xs text-slate-600 space-y-2 leading-relaxed" id="bp-steps">
+                                            <li>Step detail placeholder.</li>
+                                        </ol>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Industry Transition Tip</h6>
+                                        <p class="text-xs text-slate-600 leading-relaxed italic" id="bp-tip">Transition advice for industry experts.</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <div>
+                                        <h6 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Classroom Action Example</h6>
+                                        <p class="text-xs text-slate-600 leading-relaxed italic" id="bp-example">Example of using this strategy inside a real classroom block.</p>
+                                    </div>
+                                    <div class="mt-4 pt-3 border-t border-slate-100">
+                                        <span class="text-[10px] font-bold text-indigo-500 uppercase">Aesthetic Rating: High Engagement</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-xs text-slate-400 font-medium">Click and inspect at least two strategies above to proceed.</span>
+                            <button id="btn-complete-mod3" disabled class="bg-slate-200 text-slate-400 font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center space-x-2 cursor-not-allowed transition">
+                                <span>Proceed to Module 4</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- MODULE 4: Classroom Scenarios Simulation -->
+                <section id="module-scenarios" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition duration-300 hover:border-slate-300">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-indigo-100 text-indigo-700 w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg">4</div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Classroom Scenarios & Simulator</h3>
+                                <p class="text-xs text-slate-500">How would you handle these common teaching moments?</p>
+                            </div>
+                        </div>
+                        <span id="badge-scenarios" class="bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Incomplete</span>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Put your pedagogical skills to the test. Below is a real scenario faced by industry experts transitioning to evening and morning college programs. Make the optimal active-learning decision.
+                        </p>
+
+                        <!-- Interactive Simulator Sandbox -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                            <div class="flex items-center space-x-2 mb-3">
+                                <span class="bg-rose-100 text-rose-800 text-[11px] font-bold px-2.5 py-0.5 rounded">Scenario Focus: The Wall of Silence</span>
+                            </div>
+                            <h4 class="text-base font-extrabold text-slate-800 mb-2">The Night Class Slump</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                You are teaching a 3-hour evening course on Automotive Troubleshooting. Most students are tired after working full day shifts. Ten minutes into your technical lecture on electrical schematics, you notice glazed-over eyes, nodding heads, and heavy yawns. You ask the room, <em>"Any questions?"</em> but are met with pure, absolute silence. 
+                            </p>
+
+                            <!-- Choices -->
+                            <div class="space-y-3 mb-4">
+                                <button onclick="chooseScenarioOption('A')" id="opt-A" class="w-full text-left p-3.5 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/20 transition text-xs font-semibold text-slate-700 flex items-start space-x-3">
+                                    <span class="bg-slate-100 text-slate-600 w-5 h-5 rounded flex items-center justify-center flex-shrink-0 mt-0.5">A</span>
+                                    <span>Move forward with the lecture. Assuming silence means complete understanding, you pick up the pace to finish early so they can go home.</span>
+                                </button>
+                                <button onclick="chooseScenarioOption('B')" id="opt-B" class="w-full text-left p-3.5 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/20 transition text-xs font-semibold text-slate-700 flex items-start space-x-3">
+                                    <span class="bg-slate-100 text-slate-600 w-5 h-5 rounded flex items-center justify-center flex-shrink-0 mt-0.5">B</span>
+                                    <span>Call out individual students. You pick names from the attendance sheet randomly to ask technical schema questions directly.</span>
+                                </button>
+                                <button onclick="chooseScenarioOption('C')" id="opt-C" class="w-full text-left p-3.5 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/20 transition text-xs font-semibold text-slate-700 flex items-start space-x-3">
+                                    <span class="bg-slate-100 text-slate-600 w-5 h-5 rounded flex items-center justify-center flex-shrink-0 mt-0.5">C</span>
+                                    <span>Initiate a "Muddiest Point" Minute Paper. Give everyone a index card, ask them to write down the single element of schematics they find most confusing, collect them anonymously, and group common issues.</span>
+                                </button>
+                            </div>
+
+                            <!-- Interactive Response Box -->
+                            <div id="scenario-feedback" class="p-4 rounded-xl hidden">
+                                <div class="flex items-start space-x-3">
+                                    <div id="feedback-icon" class="text-xl mt-0.5"></div>
+                                    <div>
+                                        <h5 id="feedback-headline" class="font-bold text-xs uppercase tracking-wider mb-1">Feedback Head</h5>
+                                        <p id="feedback-body" class="text-xs leading-relaxed"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-400 font-medium">Choose the best pedagogical choice (Option C) to unlock the Planner.</span>
+                            <button id="btn-complete-mod4" disabled class="bg-slate-200 text-slate-400 font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center space-x-2 cursor-not-allowed transition">
+                                <span>Proceed to Lesson Planner</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- MODULE 5: Active Learning Lesson Transformer -->
+                <section id="module-transformer" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition duration-300 hover:border-slate-300">
+                    <div class="p-6 border-b border-slate-100 bg-indigo-50/50 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg shadow-md">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Active Lesson Plan Transformer</h3>
+                                <p class="text-xs text-slate-500">Interactive Tool: Translate your industry content into active learning sequences</p>
+                            </div>
+                        </div>
+                        <span id="badge-transformer" class="bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Incomplete</span>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Ready to transform a passive lecture into an active powerhouse? Use our custom built-in generator. Input your class context, select a strategy, and compile an active-learning lesson structure.
+                        </p>
+
+                        <!-- Transformer Workspace -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Left: Controls Inputs -->
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Industry / Course Topic</label>
+                                    <input type="text" id="plan-topic" value="Introduction to HVAC Wiring" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Skill Category</label>
+                                        <select id="plan-category" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+                                            <option value="technical">Hands-on Technical</option>
+                                            <option value="safety">Safety Regulations</option>
+                                            <option value="theory">Conceptual / Theory</option>
+                                            <option value="soft">Client Relations / Soft Skills</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Class Duration</label>
+                                        <select id="plan-duration" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+                                            <option value="50">50 Minutes</option>
+                                            <option value="90">90 Minutes</option>
+                                            <option value="180">3 Hours (Evening Lab)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Core Active Strategy</label>
+                                    <select id="plan-strategy" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+                                        <option value="tps">Think-Pair-Share (Lecture Breakout)</option>
+                                        <option value="min">Muddiest Point Assessment (Quick check)</option>
+                                        <option value="jig">Cooperative Jigsaw (Student Teach-backs)</option>
+                                        <option value="peer">ConcepTest Poll (Misconception Buster)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Specific Concrete Objective</label>
+                                    <input type="text" id="plan-objective" value="Students will troubleshoot basic circuit errors correctly." class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+                                </div>
+
+                                <button onclick="generateLessonPlan()" class="w-full bg-indigo-600 hover:bg-indigo-500 transition text-white font-bold text-sm py-3 rounded-lg shadow flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-arrows-spin animate-spin text-sm hidden" id="compile-spinner"></i>
+                                    <i class="fa-solid fa-cubes text-sm" id="compile-icon"></i>
+                                    <span>Transform Lesson Plan Structure</span>
+                                </button>
+                            </div>
+
+                            <!-- Right: Live Preview Panel -->
+                            <div class="bg-slate-900 text-slate-100 rounded-xl p-5 sm:p-6 border border-slate-800 flex flex-col justify-between relative">
+                                <div class="absolute top-4 right-4 text-xs font-bold text-indigo-400 uppercase tracking-widest flex items-center">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-2"></span> Active Ready
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-800 pb-2">Active Lesson Structure Blueprint</p>
+                                    
+                                    <div id="blueprint-content" class="space-y-3 max-h-[350px] overflow-y-auto custom-scrollbar pr-1">
+                                        <!-- Dynamically generated items -->
+                                        <div>
+                                            <h4 class="text-xs font-bold text-indigo-300">Topic Title</h4>
+                                            <p class="text-sm font-bold text-white" id="out-title">Introduction to HVAC Wiring</p>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <h4 class="text-xs font-bold text-slate-400">Duration</h4>
+                                                <p class="text-xs text-slate-200" id="out-dur">50 Minutes</p>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-xs font-bold text-slate-400">Class Strategy</h4>
+                                                <p class="text-xs text-slate-200" id="out-strat">Think-Pair-Share</p>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold text-slate-400">Learning Objective</h4>
+                                            <p class="text-xs text-slate-200" id="out-obj">Students will troubleshoot basic circuit errors correctly.</p>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold text-emerald-400 mb-1">Recommended Execution Timeline</h4>
+                                            <ul class="text-xs space-y-2 text-slate-300 list-disc pl-4" id="out-timeline">
+                                                <li><strong>00-15m (Framing):</strong> Kickoff and quick framing of HVAC wiring basics. Highlight real-world industry applications.</li>
+                                                <li><strong>15-25m (Active Engagement):</strong> Ask a practical troubleshooting diagnostic question. Launch Think-Pair-Share sequence.</li>
+                                                <li><strong>25-45m (Facilitation & Demo):</strong> Class debrief on solutions found. Provide direct hands-on instruction.</li>
+                                                <li><strong>45-50m (Cool-Down & mud):</strong> Launch Muddiest Point assessment check to guide next session prep.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-2 justify-end">
+                                    <!-- Using modern fallback copy mechanics per environment restrictions -->
+                                    <button onclick="copyToClipboard()" class="bg-white/10 hover:bg-white/15 transition text-xs font-semibold px-4 py-2 rounded-lg text-white flex items-center space-x-1.5 border border-white/10">
+                                        <i class="fa-regular fa-clone"></i>
+                                        <span>Copy to Clipboard</span>
+                                    </button>
+                                    <button onclick="triggerPrint()" class="bg-indigo-600 hover:bg-indigo-500 transition text-xs font-semibold px-4 py-2 rounded-lg text-white flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                        <span>Print Lesson Plan</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Success dialog for planning -->
+                        <div id="plan-copy-notice" class="mt-4 p-3 bg-emerald-500/10 text-emerald-800 border border-emerald-500/20 rounded-xl text-xs hidden items-center justify-between">
+                            <span class="flex items-center"><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i> Lesson plan structure copied to clipboard successfully!</span>
+                            <button onclick="toggleNotice(false)" class="text-emerald-800 hover:text-emerald-900 font-bold">Close</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Graduation Celebration Alert Card -->
+                <div id="grad-card" class="bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl p-6 sm:p-8 text-white shadow-xl flex-col items-center justify-between space-y-4 md:space-y-0 md:flex-row md:space-x-8 hidden transition-all duration-500">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-4 rounded-full flex items-center justify-center text-2xl">
+                            🎓
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black">Congratulations, Master Educator!</h3>
+                            <p class="text-xs text-emerald-100">You've successfully finished all of the active learning simulation modules. You're ready to transform your community college classrooms.</p>
+                        </div>
+                    </div>
+                    <button onclick="scrollToSection('module-transformer')" class="bg-white text-emerald-900 hover:bg-slate-50 transition duration-150 text-xs font-black px-5 py-3 rounded-lg uppercase tracking-wider">
+                        Create Another Lesson Plan
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-10 mt-16 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div class="flex items-center justify-center space-x-2">
+                <span class="bg-indigo-500/15 border border-indigo-500/20 text-indigo-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">Faculty Resource hub</span>
+            </div>
+            <p class="text-sm max-w-xl mx-auto text-slate-400 leading-relaxed">
+                Empowering vocational, technical, and industry experts to thrive as engaging community college educators. Powered by andragogical research and constructivist instructional methodologies.
+            </p>
+            <div class="pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>&copy; 2026 Faculty Development Council. All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-white transition">Pedagogy Hub</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:text-white transition">Andragogy Library</a>
+                    <span>&bull;</span>
+                    <a href="#" class="hover:text-white transition">Active Learning Studies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* MODULE 1 State & Controller: Knowles' Andragogy Matching Game */
+        let gameSelectedAssumption = null;
+        let gameSelectedStrategy = null;
+        const gameMatches = {
+            'self-concept': 'choice-control',
+            'experience': 'prior-exp',
+            'readiness': 'just-in-time',
+            'orientation': 'problem-solve'
+        };
+        const completedMatches = new Set();
+        let module1Complete = false;
+
+        function selectAssumption(id) {
+            // Remove previous selections
+            if (gameSelectedAssumption) {
+                document.getElementById(`btn-${gameSelectedAssumption}`).classList.remove('border-indigo-500', 'bg-indigo-50/50');
+            }
+            gameSelectedAssumption = id;
+            document.getElementById(`btn-${id}`).classList.add('border-indigo-500', 'bg-indigo-50/50');
+            
+            checkAndProcessMatch();
+        }
+
+        function selectStrategy(id) {
+            if (gameSelectedStrategy) {
+                document.getElementById(`btn-${gameSelectedStrategy}`).classList.remove('border-emerald-500', 'bg-emerald-50/50');
+            }
+            gameSelectedStrategy = id;
+            document.getElementById(`btn-${id}`).classList.add('border-emerald-500', 'bg-emerald-50/50');
+
+            checkAndProcessMatch();
+        }
+
+        function checkAndProcessMatch() {
+            if (gameSelectedAssumption && gameSelectedStrategy) {
+                const correctStrategy = gameMatches[gameSelectedAssumption];
+                
+                if (correctStrategy === gameSelectedStrategy) {
+                    // Match found
+                    completedMatches.add(gameSelectedAssumption);
+                    
+                    // Style match feedback as success
+                    const assumptionBtn = document.getElementById(`btn-${gameSelectedAssumption}`);
+                    const strategyBtn = document.getElementById(`btn-${gameSelectedStrategy}`);
+                    
+                    assumptionBtn.className = "w-full text-left p-3 rounded-lg border border-emerald-500 bg-emerald-50/40 text-emerald-800 text-sm font-semibold flex justify-between items-center cursor-default";
+                    assumptionBtn.onclick = null;
+                    assumptionBtn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                    
+                    strategyBtn.className = "w-full text-left p-3 rounded-lg border border-emerald-500 bg-emerald-50/40 text-emerald-800 text-sm font-semibold flex justify-between items-center cursor-default";
+                    strategyBtn.onclick = null;
+                    strategyBtn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                    
+                    displayMatchingFeedback(true, "Spot on match! Adult learning assumptions relate specifically to active classroom tactics.");
+                    
+                    // Reset selection variables
+                    gameSelectedAssumption = null;
+                    gameSelectedStrategy = null;
+
+                    // Check if game complete
+                    if (completedMatches.size === 4) {
+                        finishModule1();
+                    }
+                } else {
+                    // Wrong Match
+                    displayMatchingFeedback(false, "That doesn't seem to fit. Read Knowles' adult needs description and try another combination.");
+                    
+                    // Reset styling of selection
+                    document.getElementById(`btn-${gameSelectedAssumption}`).classList.remove('border-indigo-500', 'bg-indigo-50/50');
+                    document.getElementById(`btn-${gameSelectedStrategy}`).classList.remove('border-emerald-500', 'bg-emerald-50/50');
+                    gameSelectedAssumption = null;
+                    gameSelectedStrategy = null;
+                }
+            }
+        }
+
+        function displayMatchingFeedback(isSuccess, message) {
+            const container = document.getElementById('matching-feedback');
+            const label = document.getElementById('matching-feedback-text');
+            container.classList.remove('hidden', 'bg-indigo-50', 'bg-rose-50', 'text-indigo-900', 'text-rose-900', 'border-indigo-100', 'border-rose-100');
+            
+            if (isSuccess) {
+                container.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-100');
+                label.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-2 text-sm"></i>` + message;
+            } else {
+                container.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-100');
+                label.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-500 mr-2 text-sm"></i>` + message;
+            }
+        }
+
+        function finishModule1() {
+            module1Complete = true;
+            document.getElementById('badge-andragogy').className = "bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full";
+            document.getElementById('badge-andragogy').innerText = "Complete";
+            
+            const nextBtn = document.getElementById('btn-complete-mod1');
+            nextBtn.removeAttribute('disabled');
+            nextBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center space-x-2 transition cursor-pointer shadow-md";
+            
+            updateGlobalProgress();
+        }
+
+        /* MODULE 2 State & Controller: Retention Simulator */
+        let module2Complete = false;
+        
+        function updateSimulator(value) {
+            const styleLabel = document.getElementById('simulator-style-label');
+            const retentionLabel = document.getElementById('simulator-retention-label');
+            const focusLabel = document.getElementById('simulator-focus-label');
+            const icon = document.getElementById('simulator-icon');
+            const title = document.getElementById('simulator-title');
+            const desc = document.getElementById('simulator-desc');
+
+            if (value == 1) {
+                styleLabel.innerText = "Passive Lecture";
+                retentionLabel.innerText = "10%";
+                retentionLabel.className = "text-4xl font-extrabold text-rose-400";
+                focusLabel.innerText = "Rapidly Declining";
+                focusLabel.className = "text-lg font-extrabold text-rose-300";
+                icon.innerHTML = `<i class="fa-solid fa-headset text-rose-400 text-xl"></i>`;
+                title.innerText = `The "Transmitter" Pitfall`;
+                desc.innerText = "Hearing a lecture delivers knowledge, but adult brains discard raw audio rapidly without application. To boost retention, shift strategies!";
+            } else if (value == 2) {
+                styleLabel.innerText = "Textbook Reading";
+                retentionLabel.innerText = "15%";
+                retentionLabel.className = "text-4xl font-extrabold text-orange-400";
+                focusLabel.innerText = "Fatigued & Passive";
+                focusLabel.className = "text-lg font-extrabold text-orange-300";
+                icon.innerHTML = `<i class="fa-solid fa-book-open text-orange-400 text-xl"></i>`;
+                title.innerText = "Static Intake Limitations";
+                desc.innerText = "Assigning heavy reading material yields slightly better outcomes but still keeps adults as spectator students. Action is missing.";
+            } else if (value == 3) {
+                styleLabel.innerText = "Classroom Discussion";
+                retentionLabel.innerText = "50%";
+                retentionLabel.className = "text-4xl font-extrabold text-amber-400";
+                focusLabel.innerText = "Active & Engaged";
+                focusLabel.className = "text-lg font-extrabold text-amber-300";
+                icon.innerHTML = `<i class="fa-solid fa-comments text-amber-400 text-xl"></i>`;
+                title.innerText = "Social Reflection Spark";
+                desc.innerText = "Having peer exchanges forces verbal formulation of concepts. Cognitive engagement doubles because they must listen, assess, and formulate ideas.";
+            } else if (value == 4) {
+                styleLabel.innerText = "Hands-on Practice";
+                retentionLabel.innerText = "75%";
+                retentionLabel.className = "text-4xl font-extrabold text-emerald-400";
+                focusLabel.innerText = "Immersive Application";
+                focusLabel.className = "text-lg font-extrabold text-emerald-300";
+                icon.innerHTML = `<i class="fa-solid fa-tools text-emerald-400 text-xl"></i>`;
+                title.innerText = "Learning by Doing";
+                desc.innerText = "Working through physical/software scenarios in a simulation laboratory builds direct neural pathways. Mistakes are parsed and corrected in real time.";
+            } else if (value == 5) {
+                styleLabel.innerText = "Teaching Peers";
+                retentionLabel.innerText = "90%";
+                retentionLabel.className = "text-4xl font-extrabold text-emerald-400";
+                focusLabel.innerText = "Mastery Level Focus";
+                focusLabel.className = "text-lg font-extrabold text-emerald-300";
+                icon.innerHTML = `<i class="fa-solid fa-graduation-cap text-emerald-400 text-xl"></i>`;
+                title.innerText = "Synthesizing to Instruct";
+                desc.innerText = "To explain a system or process to someone else, the student must master the mechanics, sequence, and reasoning. This represents pedagogical gold.";
+            }
+
+            // Unlock condition
+            if (value >= 4) {
+                finishModule2();
+            }
+        }
+
+        function finishModule2() {
+            if (module2Complete) return;
+            module2Complete = true;
+            document.getElementById('badge-retention').className = "bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full";
+            document.getElementById('badge-retention').innerText = "Complete";
+            
+            const nextBtn = document.getElementById('btn-complete-mod2');
+            nextBtn.removeAttribute('disabled');
+            nextBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center space-x-2 transition cursor-pointer shadow-md";
+            
+            updateGlobalProgress();
+        }
+
+        /* MODULE 3 State & Controller: Strategies Sandbox Toolbox */
+        let module3Complete = false;
+        const viewedBlueprints = new Set();
+        const blueprintsData = {
+            tps: {
+                name: "Think-Pair-Share Strategy",
+                duration: "5-10 Minutes",
+                steps: [
+                    "<strong>Think:</strong> Present a technical problem (e.g. diagnosing a faulty starter circuit). Give students 1-2 minutes of absolute silence to solve or outline their ideas on paper.",
+                    "<strong>Pair:</strong> Instruct students to turn to their neighbor and work collaboratively for 3 minutes to align on a single solution pattern.",
+                    "<strong>Share:</strong> Ask random pairs to report their solutions. The teacher acts as facilitator, collecting patterns on the whiteboard."
+                ],
+                tip: "Since industry experts often worry about student compliance, Pair-Sharing is a safe space for introverted adults. It lowers pressure because they present their 'team' solution, not their personal one.",
+                example: "Instead of detailing the specifications of a 3-way lighting circuit for 40 minutes, lecture for 10. Then present a diagram containing a secret installation error and call a 5-minute Think-Pair-Share to find it."
+            },
+            min: {
+                name: "The Muddiest Point Paper",
+                duration: "2-3 Minutes",
+                steps: [
+                    "<strong>Distribute:</strong> Pass out a small index card or post-it note to each student near the close of class.",
+                    "<strong>Prompt:</strong> Ask the room: 'What was the muddiest (most confusing) point we covered today?' Give them 1-2 minutes to write anonymously.",
+                    "<strong>Collect & Curate:</strong> Gather the cards upon dismissal. Read them to structure your review for the subsequent week's warm-up session."
+                ],
+                tip: "Adults occasionally hesitate to voice confusion in front of peers due to a fear of looking incompetent. Anonymous cards eliminate this risk, giving you honest, diagnostic data.",
+                example: "At the end of a difficult class on accounting ledger adjustments, use Muddiest Point. If 70% of cards cite 'prepaid expenses reconciliation', you know precisely what to start with next Monday."
+            },
+            jig: {
+                name: "The Classroom Cooperative Jigsaw",
+                duration: "25-30 Minutes",
+                steps: [
+                    "<strong>Divide:</strong> Segment a larger topic into 4 logical pieces. Divide the room into 'Home Groups' of 4.",
+                    "<strong>Expert Study:</strong> Assign each team member one piece of the puzzle. Have all students with the same piece gather in 'Expert Groups' to study it for 10 minutes.",
+                    "<strong>Reassemble & Instruct:</strong> Reassemble the Home Groups. Each individual then has 3 minutes to present/teach their expert component to their core group mates."
+                ],
+                tip: "Ideal for breaking down thick regulatory standards, troubleshooting guidelines, or component operations. Avoid dry lectures on manuals by delegating pages to teams.",
+                example: "To cover 4 critical safety rules of OSHA workplace operations: Have specialized expert groups summarize 1 standard each, then teach their colleagues. This promotes peer teach-backs instead of lecture boredom."
+            },
+            peer: {
+                name: "ConcepTest Poll & Peer Instruction",
+                duration: "5-8 Minutes",
+                steps: [
+                    "<strong>Question:</strong> Display a multiple choice conceptual question focused on a common industry myth or difficult process.",
+                    "<strong>Poll 1:</strong> Have students vote individually (raise hands, clickers, or colored paper cards).",
+                    "<strong>Persuade:</strong> If correct votes are between 30% and 70%, tell students to spend 3 minutes convincing their neighbors of their logic.",
+                    "<strong>Poll 2:</strong> Re-poll the room. You will notice a high migration of answers to the correct conceptual framework."
+                ],
+                tip: "This models peer-to-peer coaching directly inside the class environment. Industry apprentices learn technical reasoning quicker when forced to explain it to a peer.",
+                example: "Ask: 'If voltage is constant and resistance is halved, what happens to current?' Have students vote. Then debate their reasoning before you explain the math."
+            }
+        };
+
+        function selectToolboxCard(id) {
+            // Highlight selected card visually
+            const cards = ['tps', 'min', 'jig', 'peer'];
+            cards.forEach(cardId => {
+                const el = document.getElementById(`card-${cardId}`);
+                if (cardId === id) {
+                    el.className = "cursor-pointer border-2 border-indigo-600 bg-indigo-50/20 rounded-xl p-5 hover:border-indigo-600 transition-all duration-200 flex flex-col justify-between shadow-sm";
+                } else {
+                    el.className = "cursor-pointer border-2 border-slate-150 rounded-xl p-5 hover:border-indigo-500 hover:bg-indigo-50/10 transition-all duration-200 flex flex-col justify-between";
+                }
+            });
+
+            // Fill Blueprint Panel
+            const data = blueprintsData[id];
+            document.getElementById('bp-name').innerText = data.name;
+            document.getElementById('bp-duration').innerText = data.duration;
+            document.getElementById('bp-tip').innerText = data.tip;
+            document.getElementById('bp-example').innerText = data.example;
+
+            // Compile lists
+            const stepsList = document.getElementById('bp-steps');
+            stepsList.innerHTML = "";
+            data.steps.forEach(step => {
+                const li = document.createElement('li');
+                li.innerHTML = step;
+                stepsList.appendChild(li);
+            });
+
+            // Display panel
+            document.getElementById('blueprint-panel').classList.remove('hidden');
+
+            // Save state
+            viewedBlueprints.add(id);
+            if (viewedBlueprints.size >= 2) {
+                finishModule3();
+            }
+        }
+
+        function finishModule3() {
+            if (module3Complete) return;
+            module3Complete = true;
+            document.getElementById('badge-toolbox').className = "bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full";
+            document.getElementById('badge-toolbox').innerText = "Complete";
+            
+            const nextBtn = document.getElementById('btn-complete-mod3');
+            nextBtn.removeAttribute('disabled');
+            nextBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center space-x-2 transition cursor-pointer shadow-md";
+            
+            updateGlobalProgress();
+        }
+
+        /* MODULE 4 State & Controller: Classroom Scenarios */
+        let module4Complete = false;
+
+        function chooseScenarioOption(opt) {
+            const feedbackBox = document.getElementById('scenario-feedback');
+            const headline = document.getElementById('feedback-headline');
+            const body = document.getElementById('feedback-body');
+            const icon = document.getElementById('feedback-icon');
+
+            // Reset option borders
+            ['A', 'B', 'C'].forEach(item => {
+                const el = document.getElementById(`opt-${item}`);
+                el.className = "w-full text-left p-3.5 rounded-lg border border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/20 transition text-xs font-semibold text-slate-700 flex items-start space-x-3";
+            });
+
+            const selectedBtn = document.getElementById(`opt-${opt}`);
+
+            if (opt === 'A') {
+                selectedBtn.className = "w-full text-left p-3.5 rounded-lg border-rose-500 bg-rose-50/35 transition text-xs font-semibold text-rose-800 flex items-start space-x-3";
+                feedbackBox.className = "p-4 rounded-xl bg-rose-50 border border-rose-100 mt-4";
+                icon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-500"></i>`;
+                headline.innerText = "Incorrect - The Lecturer Fallacy";
+                body.innerText = "Speeding up is a trap. Silent students are rarely understanding; they are often completely overwhelmed or mentally checked out. Moving faster will alienate them further.";
+            } else if (opt === 'B') {
+                selectedBtn.className = "w-full text-left p-3.5 rounded-lg border-amber-500 bg-amber-50/35 transition text-xs font-semibold text-amber-800 flex items-start space-x-3";
+                feedbackBox.className = "p-4 rounded-xl bg-amber-50 border border-amber-100 mt-4";
+                icon.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500"></i>`;
+                headline.innerText = "Sub-Optimal - The Cold Call Panic";
+                body.innerText = "Cold calling tired adults can trigger flight-or-fight anxiety. Instead of focusing on learning, they panic about being publicly embarrassed. Engagement drops as walls go up.";
+            } else if (opt === 'C') {
+                selectedBtn.className = "w-full text-left p-3.5 rounded-lg border-emerald-500 bg-emerald-50/35 transition text-xs font-semibold text-emerald-800 flex items-start space-x-3";
+                feedbackBox.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-100 mt-4";
+                icon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i>`;
+                headline.innerText = "Optimal pedagogical Choice!";
+                body.innerText = "Outstanding action. The anonymous 'Muddiest Point' card respects their dignity as adult professionals. It instantly diagnostics core barriers, giving you immediate data to recalibrate your lecture.";
+                finishModule4();
+            }
+
+            feedbackBox.classList.remove('hidden');
+        }
+
+        function finishModule4() {
+            if (module4Complete) return;
+            module4Complete = true;
+            document.getElementById('badge-scenarios').className = "bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full";
+            document.getElementById('badge-scenarios').innerText = "Complete";
+            
+            const nextBtn = document.getElementById('btn-complete-mod4');
+            nextBtn.removeAttribute('disabled');
+            nextBtn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm px-5 py-2.5 rounded-lg flex items-center space-x-2 transition cursor-pointer shadow-md";
+            
+            updateGlobalProgress();
+        }
+
+        /* MODULE 5 State & Controller: Lesson Planner Transformer */
+        let module5Complete = false;
+
+        function generateLessonPlan() {
+            const spinner = document.getElementById('compile-spinner');
+            const icon = document.getElementById('compile-icon');
+            
+            spinner.classList.remove('hidden');
+            icon.classList.add('hidden');
+
+            setTimeout(() => {
+                spinner.classList.add('hidden');
+                icon.classList.remove('hidden');
+
+                const topic = document.getElementById('plan-topic').value;
+                const category = document.getElementById('plan-category').value;
+                const duration = document.getElementById('plan-duration').value;
+                const strategy = document.getElementById('plan-strategy').value;
+                const objective = document.getElementById('plan-objective').value;
+
+                // Map Out Elements
+                document.getElementById('out-title').innerText = topic;
+                document.getElementById('out-dur').innerText = duration + " Minutes";
+                
+                const strategiesLabels = {
+                    tps: "Think-Pair-Share",
+                    min: "Muddiest Point Paper",
+                    jig: "Cooperative Jigsaw",
+                    peer: "ConcepTest Poll"
+                };
+                document.getElementById('out-strat').innerText = strategiesLabels[strategy] || "Active Learning Block";
+                document.getElementById('out-obj').innerText = objective;
+
+                // Generate Custom Timeline based on settings
+                const timeline = document.getElementById('out-timeline');
+                timeline.innerHTML = "";
+
+                if (duration === "50") {
+                    timeline.innerHTML += `<li><strong>00-15m (Framing):</strong> Brief framing of standard concepts. Connect theme directly to industry requirements.</li>`;
+                    timeline.innerHTML += `<li><strong>15-25m (Active Strategy):</strong> Apply active strategy: <span class="font-bold text-indigo-400">${strategiesLabels[strategy]}</span>. Ask students to tackle an application puzzle.</li>`;
+                    timeline.innerHTML += `<li><strong>25-45m (Facilitation):</strong> Clarify points. Direct instructor feedback and modeling on ${topic}.</li>`;
+                    timeline.innerHTML += `<li><strong>45-50m (Cool-down):</strong> Summary reflection check and peer feedback loop.</li>`;
+                } else if (duration === "90") {
+                    timeline.innerHTML += `<li><strong>00-20m (Demo/Framing):</strong> Showcase real-world scenario where ${topic} is critical. Quick concept build.</li>`;
+                    timeline.innerHTML += `<li><strong>20-40m (Interactive Block 1):</strong> Engage the room using <span class="font-bold text-indigo-400">${strategiesLabels[strategy]}</span>. Let teams parse the logic first.</li>`;
+                    timeline.innerHTML += `<li><strong>40-75m (Lab Session):</strong> Walk around and guide peer groups practicing the objective: "${objective}".</li>`;
+                    timeline.innerHTML += `<li><strong>75-90m (Synthesis/Feedback):</strong> Run a quick peer review or muddiest point to address issues.</li>`;
+                } else { // 3 Hours
+                    timeline.innerHTML += `<li><strong>00-30m (Opening Framing):</strong> Industry scenario diagnostic test and safety focus introduction.</li>`;
+                    timeline.innerHTML += `<li><strong>30-65m (Cooperative Task):</strong> Execute a multi-stage <span class="font-bold text-indigo-400">${strategiesLabels[strategy]}</span> to split complex technical manuals or blueprints.</li>`;
+                    timeline.innerHTML += `<li><strong>65-75m (Debriefing):</strong> Collect results. Teacher clarifies major misconceptions.</li>`;
+                    timeline.innerHTML += `<li><strong>75-155m (Practical Lab Work):</strong> Long experiential run working on "${objective}". Individual instructional feedback loops.</li>`;
+                    timeline.innerHTML += `<li><strong>155-180m (Synthesis & Evaluation):</strong> Summary brief. Instruct students to clean labs and fill out structural reflections.</li>`;
+                }
+
+                finishModule5();
+            }, 800);
+        }
+
+        function finishModule5() {
+            module5Complete = true;
+            document.getElementById('badge-transformer').className = "bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full";
+            document.getElementById('badge-transformer').innerText = "Complete";
+            
+            updateGlobalProgress();
+        }
+
+        /* Clipboard Copy Utility with Modern Fallback for Sandbox Environment */
+        function copyToClipboard() {
+            const topic = document.getElementById('out-title').innerText;
+            const dur = document.getElementById('out-dur').innerText;
+            const strat = document.getElementById('out-strat').innerText;
+            const obj = document.getElementById('out-obj').innerText;
+            
+            const rawText = `ACTIVE LEARNING LESSON PLAN BLUEPRINT\n\nTopic: ${topic}\nDuration: ${dur}\nStrategy: ${strat}\nLearning Objective: ${obj}\n\nGenerated via Faculty Developer active learning suite.`;
+            
+            // Textarea workaround to bypass iframe constraints
+            const el = document.createElement('textarea');
+            el.value = rawText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            toggleNotice(true);
+        }
+
+        function toggleNotice(show) {
+            const notice = document.getElementById('plan-copy-notice');
+            if (show) {
+                notice.classList.remove('hidden');
+                notice.classList.add('flex');
+            } else {
+                notice.classList.remove('flex');
+                notice.classList.add('hidden');
+            }
+        }
+
+        function triggerPrint() {
+            window.print();
+        }
+
+        /* Overall Progress System */
+        function updateGlobalProgress() {
+            let completedCount = 0;
+            if (module1Complete) completedCount++;
+            if (module2Complete) completedCount++;
+            if (module3Complete) completedCount++;
+            if (module4Complete) completedCount++;
+            if (module5Complete) completedCount++;
+
+            const percentage = (completedCount / 5) * 100;
+
+            // UI Adjustments
+            document.getElementById('global-progress-bar').style.width = percentage + "%";
+            document.getElementById('global-progress-percent').innerText = Math.round(percentage) + "% Completed";
+
+            if (percentage === 100) {
+                const gradCard = document.getElementById('grad-card');
+                gradCard.classList.remove('hidden');
+                gradCard.classList.add('flex');
+            }
+        }
+
+        /* Elegant Navigation Scroll Utility */
+        function scrollToSection(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 90,
+                    behavior: 'smooth'
+                });
+            }
+
+            // Sync Nav highlights
+            const navMap = {
+                'module-andragogy': 'nav-andragogy',
+                'module-retention': 'nav-retention',
+                'module-toolbox': 'nav-toolbox',
+                'module-scenarios': 'nav-scenarios',
+                'module-transformer': 'nav-transformer'
+            };
+
+            Object.keys(navMap).forEach(key => {
+                const navEl = document.getElementById(navMap[key]);
+                if (key === id) {
+                    navEl.className = "w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left text-sm font-semibold text-indigo-700 bg-indigo-50 border-l-4 border-indigo-600 transition duration-150";
+                } else {
+                    navEl.className = "w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-left text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-l-4 border-transparent transition duration-150";
+                }
+            });
+        }
+
+        // Initialize elements on load
+        window.onload = function() {
+            // Setup initial values or progress if needed
+            updateGlobalProgress();
+        }
+    </script>
+</body>
+</html>
